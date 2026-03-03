@@ -1,4 +1,5 @@
 #!/bin/bash
+set -e
 
 # server (domain or IP)
 SSH_HOST=""
@@ -15,24 +16,15 @@ INSTALL_DEPENDENCIES_COMMAND=""
 
 
 # PROCESS FLAGS
-set -e
 FOLLOW_LOGS=false
-while getopts "j" opt; do
+INSTALL_DEPENDENCIES=false
+
+while getopts "jd" opt; do
   case $opt in
     j)
       FOLLOW_LOGS=true
       ;;
-    \?)
-      echo "Invalid option: -$OPTARG" >&2
-      exit 1
-      ;;
-  esac
-done
-
-INSTALL_DEPENDENCIES=false
-while getopts "d" opt; do
-  case $opt in
-    j)
+    d)
       INSTALL_DEPENDENCIES=true
       ;;
     \?)
@@ -49,7 +41,7 @@ else
   LOG_COMMAND=""
 fi
 if [ "$INSTALL_DEPENDENCIES" = true ]; then
-  DEPENDENCIES_COMMAND="&& $INSTALL_DEPENDENCIES_COMMAND && echo -e \"\033[1;32m[SERVER-OK] Dependencies installed\033[0m\" &&"
+  DEPENDENCIES_COMMAND="&& $INSTALL_DEPENDENCIES_COMMAND && echo -e \"\033[1;32m[SERVER-OK] Dependencies installed\033[0m\""
 else
   DEPENDENCIES_COMMAND=""
 fi
